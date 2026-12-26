@@ -1,0 +1,21 @@
+# C++ build and clangd
+build/
+.cache/
+compile_commands.json
+CMakeUserPresets.json
+
+# Python and training
+.venv*/
+__pycache__/
+runs/
+*.pt
+ml/dataset/
+
+# Photos
+captures/
+
+# PlatformIO
+.pio/
+
+# Editor settings
+.vscode/
