@@ -58,7 +58,7 @@ int main(int argc, char** argv)
         if (frame.empty()) { std::cerr << "Error: empty frame\n"; return 1; }
 
         const cv::Mat view = undistort(frame);
-        cv::imshow("camera", frame);
+        cv::imshow("camera", view);
 
         const int key = cv::waitKey(1);  // also pumps the GUI event loop: imshow needs it
         if (key == 'q' || key == 27) {
