@@ -3,6 +3,7 @@
 #include <filesystem>
 #include <format>
 #include <iostream>
+#include "calibration.hpp"
 
 int main(int argc, char** argv)
 {
@@ -44,11 +45,19 @@ int main(int argc, char** argv)
     cv::namedWindow("camera", cv::WINDOW_NORMAL | cv::WINDOW_KEEPRATIO);
     cv::resizeWindow("camera", static_cast<int>(w), static_cast<int>(h));
 
+    const Calibration calib = loadCalibration("config/calib.yaml");
+    if (calib.imageSize != cv::Size(static_cast<int>(w), static_cast<int>(h))) {
+        std::cerr << "Error: calibration is for a different resolution\n";
+        return 1;
+    }
+    const Undistorter undistort(calib);
+
     cv::Mat frame;
     while (true) {
         cap.read(frame);
         if (frame.empty()) { std::cerr << "Error: empty frame\n"; return 1; }
 
+        const cv::Mat view = undistort(frame);
         cv::imshow("camera", frame);
 
         const int key = cv::waitKey(1);  // also pumps the GUI event loop: imshow needs it
