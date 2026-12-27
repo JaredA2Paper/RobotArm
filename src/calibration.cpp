@@ -41,7 +41,10 @@ Calibration calibrateFromImages(const std::vector<std::string> &paths)
         std::vector<cv::Point2f> corners;
         std::vector<int> ids;
         detector.detectBoard(img, corners, ids);
-        if (ids.size() < 8) continue;
+        if (ids.size() < 8) {
+            std::cerr << "Skipped (too few corners: " << ids.size() << "): " << path << '\n';
+            continue;
+        }
 
         cv::Mat obj, pts;
         board.matchImagePoints(corners, ids, obj, pts);
@@ -49,8 +52,8 @@ Calibration calibrateFromImages(const std::vector<std::string> &paths)
         allImg.push_back(pts);
     }
 
-    if (allObj.empty())
-        throw std::runtime_error("No usable calibration photos");
+    if (allObj.size() < 10)
+        throw std::runtime_error("only " + std::to_string(allObj.size()) + " usable photos, need at least 10");
 
     std::vector<cv::Mat> rvecs, tvecs;
     c.rms = cv::calibrateCamera(allObj, allImg, c.imageSize, c.K, c.dist, rvecs, tvecs);
