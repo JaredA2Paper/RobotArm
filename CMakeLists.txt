@@ -11,12 +11,14 @@ if(OpenCV_VERSION VERSION_LESS 4.7)
     message(FATAL_ERROR "Need OpenCV 4.7+ for the ArUco/ChArUco detectors, found ${OpenCV_VERSION}")
 endif()
 
-add_executable(RobotArm src/main.cpp)
-target_link_libraries(RobotArm PRIVATE ${OpenCV_LIBS})
-target_compile_options(RobotArm PRIVATE -Wall -Wextra -Wpedantic)
+add_compile_options(-Wall -Wextra -Wpedantic)
 
-# From step 3 on, move reusable code into a library so the app and tests share it:
-# add_library(vision src/calibration.cpp src/homography.cpp)
-# target_include_directories(vision PUBLIC src)
-# target_link_libraries(vision PUBLIC ${OpenCV_LIBS})
-# target_link_libraries(RobotArm PRIVATE vision)
+add_library(vision src/calibration.cpp)   # later steps add their .cpp files here
+target_include_directories(vision PUBLIC src)
+target_link_libraries(vision PUBLIC ${OpenCV_LIBS})
+
+add_executable(RobotArm src/main.cpp)
+target_link_libraries(RobotArm PRIVATE vision)
+
+add_executable(calibrate src/calibrate.cpp)
+target_link_libraries(calibrate PRIVATE vision)
