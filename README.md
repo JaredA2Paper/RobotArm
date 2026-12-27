@@ -35,7 +35,7 @@ With the camera about 80 cm above the board, one millimetre covers about 2.5 pix
 ## Hardware
 
 - Logitech Brio 100 webcam, mounted about 80 cm above the board
-- Printed ChArUco board: 7x5 squares, `DICT_6X6_250` markers
+- Printed ChArUco board: 5x7 squares, `DICT_6X6_250` markers
 - Planned: EEZYbotARM MK2 (3D-printed), ESP32, three MG996R servos and one SG90
 
 ## Build
