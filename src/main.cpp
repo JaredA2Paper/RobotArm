@@ -40,6 +40,10 @@ int main(int argc, char** argv)
     std::filesystem::create_directories(outdir);
     int snapCount = 0;
 
+    // Preview window, same size as the camera image
+    cv::namedWindow("camera", cv::WINDOW_NORMAL | cv::WINDOW_KEEPRATIO);
+    cv::resizeWindow("camera", static_cast<int>(w), static_cast<int>(h));
+
     cv::Mat frame;
     while (true) {
         cap.read(frame);
