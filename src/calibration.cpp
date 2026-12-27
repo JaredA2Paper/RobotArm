@@ -25,6 +25,7 @@ Calibration calibrateFromImages(const std::vector<std::string> &paths)
 
     Calibration c;
     std::vector<cv::Mat> allObj, allImg;
+    std::vector<std::string> usedPaths;
 
     for (const auto& path : paths) {
         const cv::Mat img = cv::imread(path, cv::IMREAD_GRAYSCALE);
@@ -50,13 +51,18 @@ Calibration calibrateFromImages(const std::vector<std::string> &paths)
         board.matchImagePoints(corners, ids, obj, pts);
         allObj.push_back(obj);
         allImg.push_back(pts);
+        usedPaths.push_back(path);
     }
 
     if (allObj.size() < 10)
         throw std::runtime_error("only " + std::to_string(allObj.size()) + " usable photos, need at least 10");
 
     std::vector<cv::Mat> rvecs, tvecs;
-    c.rms = cv::calibrateCamera(allObj, allImg, c.imageSize, c.K, c.dist, rvecs, tvecs);
+    cv::Mat perView;
+    c.rms = cv::calibrateCamera(allObj, allImg, c.imageSize, c.K, c.dist, rvecs, tvecs, cv::noArray(), cv::noArray(), perView);
+    for (int i = 0; i < perView.rows; ++i)
+        std::cout << usedPaths[i] << ": " << perView.at<double>(i) << " px\n";
+
     return c;
 }
 
